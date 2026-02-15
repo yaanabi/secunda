@@ -30,7 +30,7 @@ docker compose up --build
 Сиды запускать отдельно:
 
 ```bash
-docker compose exec api uv run python -m scripts.seed
+docker compose exec api uv run python -m scripts.populate_db
 ```
 
 ## Локальный запуск через uv
@@ -52,7 +52,7 @@ uv run alembic upgrade head
 5. Заполнить БД:
 
 ```bash
-uv run python -m scripts.seed
+uv run python -m scripts.populate_db
 ```
 
 6. Запустить API:
@@ -71,13 +71,22 @@ X-API-Key: <your_api_key>
 
 ## Эндпоинты
 
+- `GET /api/v1/activities`
+- `GET /api/v1/activities/{activity_id}`
+- `POST /api/v1/activities`
 - `GET /api/v1/buildings`
+- `GET /api/v1/organizations`
 - `GET /api/v1/organizations/{organization_id}`
-- `GET /api/v1/organizations/by-building/{building_id}`
-- `GET /api/v1/organizations/by-activity/{activity_id}?include_children=true|false`
-- `GET /api/v1/organizations/search/by-name?q=...`
-- `GET /api/v1/organizations/search/nearby?lat=...&lon=...&radius_m=...`
-- `GET /api/v1/organizations/search/in-area?min_lat=...&min_lon=...&max_lat=...&max_lon=...`
+
+`GET /api/v1/organizations` поддерживает фильтры:
+
+- `building_id`
+- `activity_id`
+- `include_children`
+- `org_name`
+- `lat`, `lon`, `radius_m`
+- `min_lat`, `min_lon`, `max_lat`, `max_lon`
+- `limit`, `offset`
 
 ## Тесты
 

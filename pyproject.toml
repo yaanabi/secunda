@@ -25,3 +25,6 @@ testpaths = ["tests"]
 
 [tool.uv]
 package = false
+
+[tool.ruff.lint]
+ignore = ['F401', 'B904']

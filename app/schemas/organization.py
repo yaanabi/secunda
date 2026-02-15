@@ -8,6 +8,7 @@ class OrganizationShortOut(BaseModel):
     id: int
     name: str
     building: BuildingOut
+    activities: list[ActivityOut]
 
 
 class OrganizationDetailOut(BaseModel):
