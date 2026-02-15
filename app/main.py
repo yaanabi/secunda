@@ -18,4 +18,4 @@ async def not_found_error_handler(_: Request, exc: NotFoundError) -> JSONRespons
 
 @app.exception_handler(ValidationError)
 async def validation_error_handler(_: Request, exc: ValidationError) -> JSONResponse:
-    return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, content={"detail": str(exc)})
+    return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, content={"detail": str(exc)})

@@ -11,6 +11,38 @@ REST API приложения для справочника организаци
 - PostgreSQL
 - Docker
 - uv
+## Запуск через Makefile
+
+0. Создать `.env` из `.env.example`.
+
+1. Собрать и поднять контейнеры:
+
+```bash
+make build
+make up
+```
+
+2. Заполнить БД тестовыми данными:
+
+```bash
+make create-data
+```
+
+3. Проверить логи API:
+
+```bash
+make logs
+```
+4. Тесты:
+
+```bash
+make test
+```
+
+Основные команды:
+```bash
+make help
+```
 
 ## Запуск через Docker
 
@@ -22,43 +54,13 @@ docker compose up --build
 ```
 
 3. API:
-- `http://localhost:8000/api/v1`
 - Swagger: `http://localhost:8000/docs`
-- Redoc: `http://localhost:8000/redoc`
 
 После старта применяются миграции.  
 Сиды запускать отдельно:
 
 ```bash
 docker compose exec api uv run python -m scripts.populate_db
-```
-
-## Локальный запуск через uv
-
-1. Установить `uv`.
-2. Создать `.env` из `.env.example`.
-3. Установить зависимости:
-
-```bash
-uv sync
-```
-
-4. Применить миграции:
-
-```bash
-uv run alembic upgrade head
-```
-
-5. Заполнить БД:
-
-```bash
-uv run python -m scripts.populate_db
-```
-
-6. Запустить API:
-
-```bash
-uv run uvicorn app.main:app --reload
 ```
 
 ## Авторизация
@@ -87,11 +89,3 @@ X-API-Key: <your_api_key>
 - `lat`, `lon`, `radius_m`
 - `min_lat`, `min_lon`, `max_lat`, `max_lon`
 - `limit`, `offset`
-
-## Тесты
-
-Тестам нужен PostgreSQL в `TEST_DATABASE_URL`.
-
-```bash
-uv run pytest
-```
